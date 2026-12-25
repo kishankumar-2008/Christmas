@@ -1,1 +1,236 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b19">
+<title>Merry Christmas • A Special Surprise</title>
+<style>
+:root{--gold:#ffd77a;--cream:#fff8e8;--red:#d9414e;--green:#0b493d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#1d6250 0,#0c302b 42%,#061713 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:37px 37px;mask-image:linear-gradient(#000,transparent 85%)}
+.lights{position:fixed;z-index:8;top:0;left:0;width:100%;height:42px;display:flex;justify-content:space-around;pointer-events:none;transition:opacity .4s}
+.lights:before{content:"";position:absolute;top:7px;left:-2%;width:104%;height:24px;border-top:2px solid #b8a16b;border-radius:50%}
+.bulb{position:relative;margin-top:15px;width:10px;height:15px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 12px 4px var(--c);animation:twinkle 1.2s infinite alternate;animation-delay:var(--d)}
+@keyframes twinkle{to{opacity:.38;filter:brightness(.65);transform:scale(.82)}}
+.snow{position:fixed;inset:-10px 0 0;pointer-events:none;z-index:5;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;font-size:var(--s);opacity:var(--o);animation:fall var(--t) linear infinite;left:var(--x);text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
+main{position:relative;z-index:2;max-width:1100px;margin:auto;padding:72px 22px 55px;text-align:center}
+.eyebrow{letter-spacing:5px;text-transform:uppercase;color:var(--gold);font:600 11px Arial,sans-serif}
+h1{font-size:clamp(2.6rem,8vw,5.8rem);line-height:.98;margin:16px 0 10px;color:#fff4d8;text-shadow:0 5px 30px #f4bb5c55}
+h1 span{display:block;color:var(--gold);font-style:italic;font-size:.78em}
+.subtitle{color:#d6e9df;font:15px/1.7 Arial,sans-serif;max-width:600px;margin:18px auto 26px}
+.scene{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,42px);margin:12px auto 28px;max-width:760px}
+.santa{font-size:clamp(75px,13vw,130px);filter:drop-shadow(0 12px 18px #0008);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+.tree{font-size:clamp(90px,15vw,145px);filter:drop-shadow(0 10px 18px #0008);animation:bob 3.4s ease-in-out infinite reverse}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:850px;margin:0 auto;align-items:stretch}
+.card-panel{min-width:0}
+.card-label{font:11px Arial,sans-serif;letter-spacing:3px;color:#f1d59d;margin:0 0 11px}
+.card-wrap{perspective:1200px}
+.card{position:relative;width:100%;min-height:300px;border:1px solid #f4d18b99;border-radius:22px;padding:12px;background:linear-gradient(145deg,#fff7e8,#f3dfb8);box-shadow:0 25px 70px #0008,inset 0 0 0 5px #fff9;cursor:pointer;color:#6c2827;transition:transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .3s;transform-style:preserve-3d;outline:none}
+.card:hover{box-shadow:0 30px 85px #000a,0 0 35px #ffd77a44;transform:translateY(-4px)}
+.card.open{transform:rotateY(180deg)}
+.card-inner{position:absolute;inset:12px;border:1px solid #c99e58;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px;backface-visibility:hidden}
+.front{background:radial-gradient(circle at 50% 0%,#fffdf5,#f4e5c7)}
+.front .mini{font:11px Arial,sans-serif;letter-spacing:3px;color:#a77a37}
+.front .big{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:bold;line-height:1.1;margin:18px 0 10px;color:#9c2933}
+.front .tap{font:11px Arial,sans-serif;letter-spacing:2px;margin-top:24px;color:#8a754f}
+.back{transform:rotateY(180deg);background:radial-gradient(circle at top,#fffdf6,#f0dcb6)}
+.back .greeting{font-size:clamp(1.65rem,4vw,2.6rem);color:#a72e39;margin:5px 0 10px}
+.back p{font:14px/1.7 Arial,sans-serif;color:#5c4633;max-width:330px;margin:7px auto}
+.holly{font-size:25px;letter-spacing:5px}
+.scratch-shell{position:relative;min-height:300px;border-radius:22px;padding:12px;background:linear-gradient(145deg,#fff7e8,#f3dfb8);box-shadow:0 25px 70px #0008;border:1px solid #f4d18b99;overflow:hidden}
+.scratch-inner{position:absolute;inset:12px;border:1px solid #c99e58;border-radius:14px;background:radial-gradient(circle at top,#fffdf6,#f0dcb6);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:18px;color:#71302d}
+.scratch-message{font-size:clamp(1.4rem,3.8vw,2.25rem);font-weight:bold;line-height:1.35;max-width:300px}
+.scratch-sub{font:12px/1.5 Arial,sans-serif;color:#765c42;margin-top:10px}
+#scratchCanvas{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);border-radius:14px;touch-action:none;cursor:crosshair;transition:opacity .5s}
+.scratch-shell.revealed #scratchCanvas{opacity:0;pointer-events:none}
+.hint{font:12px Arial,sans-serif;color:#e7d9bd;margin:17px 0 0}
+.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px auto 0}
+button{border:1px solid #f4d18b88;border-radius:30px;padding:12px 19px;background:#ffffff12;color:#fff4dc;font:600 13px Arial,sans-serif;cursor:pointer;transition:.2s;backdrop-filter:blur(8px)}
+button:hover{background:#ffffff25;transform:translateY(-2px)}
+button.primary{background:linear-gradient(135deg,#e8bd68,#b87b32);color:#2c2114;border:0}
+.status{font:12px Arial,sans-serif;color:#c5dfd2;min-height:18px;margin:12px 0 0}
+.footer{margin-top:40px;color:#b7d1c4;font:11px Arial,sans-serif;letter-spacing:2px}
+.garland{font-size:22px;letter-spacing:8px;margin:28px 0 0;color:#e9c77c}
+@media(max-width:680px){.cards{grid-template-columns:1fr;max-width:440px;gap:25px}.card,.scratch-shell{min-height:290px}main{padding-top:65px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="lights" id="lights"></div><div class="snow" id="snow"></div>
+<main>
+  <div class="eyebrow">A little magic for you</div>
+  <h1>Merry <span>Christmas</span></h1>
+  <p class="subtitle">इस खूबसूरत त्योहार पर आपके जीवन में खुशियाँ, प्यार और ढेर सारी मुस्कानें आएँ। आज आपके लिए दो खास सरप्राइज़ हैं!</p>
+  <div class="scene" aria-label="Santa Claus and Christmas tree"><div class="santa">🎅</div><div class="tree">🎄</div></div>
 
+  <section class="cards" aria-label="Christmas surprise cards">
+    <div class="card-panel">
+      <div class="card-label">SURPRISE 01 · GREETING CARD</div>
+      <div class="card-wrap">
+        <div class="card" id="greetingCard" role="button" tabindex="0" aria-label="Greeting card खोलें">
+          <div class="card-inner front">
+            <div class="holly">🌿 ✨ 🌿</div>
+            <div class="mini">A SPECIAL CHRISTMAS WISH</div>
+            <div class="big">Merry<br>Christmas</div>
+            <div class="tap">✦ TAP TO REVEAL ✦</div>
+          </div>
+          <div class="card-inner back">
+            <div class="holly">🎄 ❄️ 🎄</div>
+            <div class="greeting">Happy Christmas!</div>
+            <p style="font-size:22px;font-family:Georgia,serif;color:#174c3b;font-style:italic"><b>Chandramani</b></p>
+            <p>तुम्हें क्रिसमस की ढेर सारी शुभकामनाएँ! तुम्हारा हर दिन खुशियों से चमकता रहे और आने वाला साल सफलता व प्यार से भरा हो।</p>
+            <div class="holly">🌺 ✨ 🌺</div>
+            <p><b>With warm wishes ❤️</b></p>
+          </div>
+        </div>
+      </div>
+      <p class="hint">नाम और विश देखने के लिए कार्ड खोलें ✨</p>
+    </div>
+
+    <div class="card-panel">
+      <div class="card-label">SURPRISE 02 · SCRATCH CARD</div>
+      <div class="scratch-shell" id="scratchShell">
+        <div class="scratch-inner">
+          <div class="holly">🎁 ❄️ 🎁</div>
+          <div class="scratch-message">आज की पार्टी<br>तेरे नाम की! 🥳</div>
+          <div class="scratch-sub">इस क्रिसमस पार्टी की ट्रीट तो बनती है! 🎄</div>
+          <div class="holly" style="margin-top:13px">🍰 🎉 🥳</div>
+        </div>
+        <canvas id="scratchCanvas" aria-label="इस कार्ड को स्क्रैच करके संदेश देखें"></canvas>
+      </div>
+      <p class="hint" id="scratchHint">उंगली या माउस से ऊपर की परत स्क्रैच करें 🎉</p>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button class="primary" id="openBtn">🎁 Open Greeting</button>
+    <button id="musicBtn">♫ Christmas Music: Off</button>
+    <button id="lightsBtn">✨ Lights: On</button>
+    <button id="snowBtn">❄ Snow: On</button>
+  </div>
+  <div class="status" id="status">कार्ड खोलें, म्यूजिक सुनें और अपना सरप्राइज़ स्क्रैच करें!</div>
+  <div class="garland">✦ ❄ ✦ 🌺 ✦ ❄ ✦</div>
+  <div class="footer">MADE WITH LOVE • MERRY CHRISTMAS 2026</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const lights=$('lights');
+['#ff5964','#ffd166','#7ce7a2','#8bd3ff','#ff9fdb','#fff1a8','#ff5964','#7ce7a2','#ffd166','#8bd3ff','#ff9fdb','#fff1a8'].forEach((c,i)=>{const b=document.createElement('i');b.className='bulb';b.style.setProperty('--c',c);b.style.setProperty('--d',(i*.13)+'s');lights.appendChild(b)});
+const snow=$('snow');
+for(let i=0;i<55;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%5===0?'❄':'•';f.style.setProperty('--x',Math.random()*100+'%');f.style.setProperty('--s',(7+Math.random()*14)+'px');f.style.setProperty('--o',(.35+Math.random()*.6));f.style.setProperty('--t',(6+Math.random()*12)+'s');f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
+
+let opened=false;
+function toggleCard(){opened=!opened;$('greetingCard').classList.toggle('open',opened);$('openBtn').textContent=opened?'💌 Close Greeting':'🎁 Open Greeting';$('status').textContent=opened?'Happy Christmas, Chandramani! 🎄':'आपका Christmas surprise आपका इंतज़ार कर रहा है!';if(opened)startMusic()}
+$('greetingCard').addEventListener('click',toggleCard);
+$('greetingCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCard()}});
+$('openBtn').addEventListener('click',toggleCard);
+
+// Festive spoken greeting with bright jingle-bell accompaniment.
+let audioCtx=null,master=null,playing=false,loopTimer=null,step=0,voiceTimer=null;
+const bellNotes=[659.25,659.25,659.25,0,659.25,659.25,659.25,0,659.25,783.99,523.25,587.33,659.25,0,0,0,698.46,698.46,698.46,698.46,698.46,659.25,659.25,659.25,783.99,783.99,698.46,587.33,523.25,0,0,0];
+const bassNotes=[164.81,196,130.81,146.83];
+function bell(freq,dur=.42,vol=.18,when=0){
+ if(!audioCtx||!master||!freq)return;
+ const t=audioCtx.currentTime+when;
+ [1,2.01,2.99].forEach((ratio,i)=>{
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type='sine';osc.frequency.setValueAtTime(freq*ratio,t);
+  const level=vol/(i===0?1:i===1?2.8:5);
+  gain.gain.setValueAtTime(.0001,t);
+  gain.gain.exponentialRampToValueAtTime(level,t+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,t+dur*(i===0?1:.65));
+  osc.connect(gain);gain.connect(master);osc.start(t);osc.stop(t+dur+.03);
+ });
+}
+function drum(freq,dur,vol,when=0){
+ if(!audioCtx||!master)return;
+ const t=audioCtx.currentTime+when,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type='triangle';osc.frequency.setValueAtTime(freq,t);osc.frequency.exponentialRampToValueAtTime(freq*.55,t+dur);
+ gain.gain.setValueAtTime(vol,t);gain.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ osc.connect(gain);gain.connect(master);osc.start(t);osc.stop(t+dur+.02);
+}
+function musicLoop(){
+ if(!playing)return;
+ const n=step%bellNotes.length;
+ if(bellNotes[n])bell(bellNotes[n],.38,.17);
+ if(step%4===0){const b=bassNotes[Math.floor(step/4)%bassNotes.length];drum(b,.38,.11);bell(b*2,.55,.07,.02)}
+ if(step%2===0)drum(95,.08,.025);
+ step++;loopTimer=setTimeout(musicLoop,310);
+}
+const spokenLines=[
+ "Merry Christmas! Happy Christmas, Chandramani!",
+ "Ho, ho, ho! Wishing you lots of happiness!",
+ "आज की पार्टी तेरे नाम की! Merry Christmas!"
+];
+let spokenIndex=0;
+function speakGreeting(){
+ if(!playing||!('speechSynthesis' in window))return;
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(spokenLines[spokenIndex%spokenLines.length]);
+ spokenIndex++;
+ utterance.lang=spokenIndex%3===0?'hi-IN':'en-IN';
+ utterance.rate=.88;utterance.pitch=1.12;utterance.volume=1;
+ const voices=window.speechSynthesis.getVoices();
+ const preferred=voices.find(v=>v.lang==='en-IN')||voices.find(v=>v.lang.startsWith('en'))||voices[0];
+ if(preferred)utterance.voice=preferred;
+ window.speechSynthesis.speak(utterance);
+}
+async function startMusic(){
+ if(playing)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){$('status').textContent='इस ब्राउज़र में ऑडियो उपलब्ध नहीं है।';return}
+  audioCtx=audioCtx||new AC();await audioCtx.resume();
+  master=master||audioCtx.createGain();master.gain.setValueAtTime(.82,audioCtx.currentTime);master.connect(audioCtx.destination);
+  playing=true;step=0;spokenIndex=0;musicLoop();
+  speakGreeting();voiceTimer=setInterval(speakGreeting,8500);
+  $('musicBtn').textContent='♫ Christmas Voice: On';
+  $('status').textContent='🎶 Merry Christmas! सुनिए Christmas bells और शुभकामनाएँ!';
+ }catch(e){$('status').textContent='म्यूजिक चालू करने के लिए बटन दोबारा दबाएँ।'}
+}
+function stopMusic(){
+ playing=false;clearTimeout(loopTimer);clearInterval(voiceTimer);
+ if('speechSynthesis' in window)window.speechSynthesis.cancel();
+ if(master&&audioCtx)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.06);
+ $('musicBtn').textContent='♫ Christmas Voice: Off';
+}
+$('musicBtn').addEventListener('click',()=>{if(playing)stopMusic();else startMusic()});
+
+// Scratch-to-reveal layer
+const canvas=$('scratchCanvas'),ctx=canvas.getContext('2d');let drawing=false,scratched=false;
+function setupScratch(){
+ const rect=canvas.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);
+ canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ const w=rect.width,h=rect.height;
+ const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,'#d7b36d');grad.addColorStop(.5,'#f5dfaa');grad.addColorStop(1,'#b98542');
+ ctx.globalCompositeOperation='source-over';ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#714b25';ctx.textAlign='center';ctx.font='bold 19px Georgia';ctx.fillText('SCRATCH TO REVEAL',w/2,h/2-8);
+ ctx.font='26px Arial';ctx.fillText('✨ 🎁 ✨',w/2,h/2+30);
+ ctx.font='11px Arial';ctx.fillText('CHRISTMAS SURPRISE',w/2,h/2+57);
+ ctx.globalCompositeOperation='destination-out';
+}
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function erase(e){if(!drawing)return;const p=point(e);ctx.beginPath();ctx.arc(p.x,p.y,23,0,Math.PI*2);ctx.fill();checkReveal()}
+function checkReveal(){
+ if(scratched)return;
+ try{const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;let clear=0,total=0;for(let i=3;i<data.length;i+=32){total++;if(data[i]<80)clear++}if(clear/total>.43){scratched=true;$('scratchShell').classList.add('revealed');$('scratchHint').textContent='सरप्राइज़ मिल गया! अब पार्टी तेरे नाम की! 🎉';$('status').textContent='आज की पार्टी तेरे नाम की! 🥳🎂'}}
+ catch(e){}
+}
+canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);erase(e)});
+canvas.addEventListener('pointermove',erase);
+canvas.addEventListener('pointerup',()=>drawing=false);
+canvas.addEventListener('pointercancel',()=>drawing=false);
+window.addEventListener('resize',()=>{if(!scratched)setupScratch()});
+requestAnimationFrame(setupScratch);
+
+let lightsOn=true;$('lightsBtn').addEventListener('click',()=>{lightsOn=!lightsOn;lights.style.opacity=lightsOn?'1':'.08';$('lightsBtn').textContent=lightsOn?'✨ Lights: On':'✨ Lights: Off'});
+let snowOn=true;$('snowBtn').addEventListener('click',()=>{snowOn=!snowOn;snow.style.display=snowOn?'block':'none';$('snowBtn').textContent=snowOn?'❄ Snow: On':'❄ Snow: Off'});
+</script>
+</body>
+</html>
